@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#040508">
+    <link rel="manifest" href="manifest.json">
+    <title>VOID EATER: Neon City Devourer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js (Local bundle with CDN fallback) -->
+    <script src="assets/three.min.js"></script>
+    <script>
+        if (typeof THREE === 'undefined') {
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+        }
+    </script>
+</head>
+<body>
+    <!-- 3D Render Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Visual Overlays -->
+    <div id="vignette"></div>
+    <div id="screen-flash"></div>
+
+    <!-- Top HUD Interface -->
+    <div id="hud">
+        <!-- Level & XP Track -->
+        <div class="level-container">
+            <div class="level-header">
+                <span class="level-badge">LVL 1</span>
+                <span class="level-name">MICRO VORTEX</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Center Score & Frenzy Banner -->
+        <div class="center-widget">
+            <div class="score-display">0</div>
+            <div class="combo-banner">⚡ COMBO x2</div>
+        </div>
+
+        <!-- Right Timer -->
+        <div class="timer-container">
+            <div class="timer-label">TIME</div>
+            <div class="timer-value">1:30</div>
+        </div>
+    </div>
+
+    <!-- Tutorial Prompt (Fades on drag) -->
+    <div id="tutorial-hint">
+        <div class="hint-pill">👆 DRAG ANYWHERE TO DEVOUR</div>
+    </div>
+
+    <!-- Summary / Game Over Screen -->
+    <div id="modal-screen">
+        <div id="modal-title">CITY PURGED</div>
+        <div class="modal-stats-box">
+            <div class="stat-row">
+                <span>OBJECTS SWALLOWED</span>
+                <span id="stat-eaten" class="stat-val">0</span>
+            </div>
+            <div class="stat-row">
+                <span>CITY DEVOUR PERCENT</span>
+                <span id="stat-pct" class="stat-val">0%</span>
+            </div>
+            <div class="stat-row">
+                <span>MAX COMBO</span>
+                <span id="stat-combo" class="stat-val">x1</span>
+            </div>
+            <div class="stat-row">
+                <span>TOTAL SCORE</span>
+                <span id="stat-score" class="stat-val">0</span>
+            </div>
+        </div>
+        <button class="restart-btn">DEVOUR AGAIN</button>
+    </div>
+
+    <!-- Game Scripts -->
+    <script src="src/audio.js"></script>
+    <script src="src/city.js"></script>
+    <script src="src/hole.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
